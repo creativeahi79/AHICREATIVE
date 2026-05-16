@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AHI Creative</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- AOS -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css"/>
+
+<!-- Swiper -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+<!-- Icons -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+:root{
+--bg:#0f1624;
+--card:#192035;
+--pink:#c9929a;
+--pink2:#d9aeb4;
+--text:#f3f0eb;
+--sub:#9c96a8;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Cairo',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:rgba(201,146,154,.08);
+filter:blur(120px);
+top:-100px;
+left:-100px;
+z-index:-1;
+animation:float 8s ease-in-out infinite alternate;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:400px;
+height:400px;
+background:rgba(201,146,154,.05);
+filter:blur(120px);
+bottom:-100px;
+right:-100px;
+z-index:-1;
+animation:float 10s ease-in-out infinite alternate;
+}
+
+@keyframes float{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(40px);
+}
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(15,22,36,.7);
+backdrop-filter:blur(18px);
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.logo{
+font-family:'Cormorant Garamond',serif;
+font-size:2rem;
+font-weight:700;
+}
+
+.logo span{
+color:var(--pink);
+}
+
+nav ul{
+display:flex;
+gap:22px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:var(--sub);
+transition:.3s;
+font-size:.95rem;
+}
+
+nav a:hover{
+color:var(--pink2);
+}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:0 8%;
+}
+
+.hero-content img{
+width:220px;
+margin-bottom:25px;
+border-radius:18px;
+animation:fadeUp 1s ease;
+}
+
+.hero h1{
+font-size:4rem;
+font-family:'Cormorant Garamond',serif;
+margin-bottom:15px;
+}
+
+.hero h1 span{
+color:var(--pink);
+}
+
+.hero p{
+max-width:720px;
+margin:auto;
+line-height:2;
+color:var(--sub);
+font-size:1.05rem;
+}
+
+.buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:35px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 32px;
+border-radius:50px;
+text-decoration:none;
+font-weight:700;
+transition:.3s;
+}
+
+.btn-main{
+background:linear-gradient(135deg,var(--pink),var(--pink2));
+color:white;
+box-shadow:0 0 30px rgba(201,146,154,.3);
+}
+
+.btn-main:hover{
+transform:translateY(-5px);
+}
+
+.btn-sec{
+border:1px solid rgba(255,255,255,.08);
+color:var(--sub);
+}
+
+.btn-sec:hover{
+background:rgba(255,255,255,.05);
+color:white;
+}
+
+section{
+padding:110px 8%;
+}
+
+.title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.title span{
+font-size:.85rem;
+letter-spacing:3px;
+color:var(--pink2);
+}
+
+.title h2{
+font-size:3rem;
+font-family:'Cormorant Garamond',serif;
+margin-top:10px;
+}
+
+.swiper{
+padding-bottom:40px;
+}
+
+.card{
+background:rgba(25,32,53,.8);
+border:1px solid rgba(255,255,255,.05);
+padding:30px;
+border-radius:25px;
+transition:.4s;
+backdrop-filter:blur(15px);
+height:auto;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.02);
+border-color:rgba(201,146,154,.3);
+box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.icon{
+font-size:2rem;
+margin-bottom:20px;
+color:var(--pink);
+}
+
+.card h3{
+margin-bottom:12px;
+font-size:1.4rem;
+}
+
+.card p{
+color:var(--sub);
+line-height:1.9;
+font-size:.95rem;
+}
+
+.price{
+margin-top:20px;
+font-size:1.3rem;
+font-weight:700;
+color:var(--pink2);
+}
+
+.about{
+text-align:center;
+max-width:850px;
+margin:auto;
+}
+
+.about p{
+line-height:2.2;
+color:var(--sub);
+font-size:1.05rem;
+}
+
+.contact-box{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:18px;
+margin-top:40px;
+}
+
+.contact-box a{
+text-decoration:none;
+padding:14px 22px;
+border-radius:50px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.05);
+color:var(--text);
+transition:.3s;
+}
+
+.contact-box a:hover{
+background:rgba(201,146,154,.15);
+transform:translateY(-5px);
+}
+
+footer{
+padding:40px;
+text-align:center;
+color:var(--sub);
+border-top:1px solid rgba(255,255,255,.05);
+}
+
+.whatsapp{
+position:fixed;
+bottom:25px;
+left:25px;
+width:65px;
+height:65px;
+background:#25D366;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:1.8rem;
+text-decoration:none;
+color:white;
+box-shadow:0 0 30px rgba(37,211,102,.5);
+z-index:999;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.8rem;
+}
+
+nav ul{
+gap:12px;
+font-size:.8rem;
+}
+
+.hero-content img{
+width:180px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a class="whatsapp" href="https://wa.me/201559495140" target="_blank">
+💬
+</a>
+
+<nav>
+
+<div class="logo">
+AH<span>I</span>
+</div>
+
+<ul>
+<li><a href="#home">الرئيسية</a></li>
+<li><a href="#services">الخدمات</a></li>
+<li><a href="#pricing">الأسعار</a></li>
+<li><a href="#about">عنّا</a></li>
+<li><a href="#contact">تواصل</a></li>
+</ul>
+
+</nav>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<img src="logo.png" alt="AHI Creative">
+
+<h1>
+AH<span>I</span> Creative
+</h1>
+
+<p>
+من تصميم CV احترافي وعروض PowerPoint مميزة
+إلى الأبحاث والتقارير والبوسترات العلمية —
+كل احتياجاتك الأكاديمية والمهنية في مكان واحد.
+</p>
+
+<div class="buttons">
+
+<a href="#services" class="btn btn-main">
+استكشف الخدمات
+</a>
+
+<a href="https://wa.me/201559495140" target="_blank" class="btn btn-sec">
+تواصل الآن
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="services">
+
+<div class="title" data-aos="fade-up">
+<span>SERVICES</span>
+<h2>الخدمات</h2>
+</div>
+
+<div class="swiper servicesSwiper">
+
+<div class="swiper-wrapper">
+
+<div class="swiper-slide card">
+<div class="icon"><i class="fa-solid fa-file"></i></div>
+<h3>تصميم CV</h3>
+<p>تصميم احترافي عصري للسيرة الذاتية.</p>
+</div>
+
+<div class="swiper-slide card">
+<div class="icon"><i class="fa-solid fa-chart-simple"></i></div>
+<h3>PowerPoint</h3>
+<p>عروض تقديمية احترافية وجذابة.</p>
+</div>
+
+<div class="swiper-slide card">
+<div class="icon"><i class="fa-solid fa-book"></i></div>
+<h3>Research</h3>
+<p>أبحاث وتقارير أكاديمية.</p>
+</div>
+
+<div class="swiper-slide card">
+<div class="icon"><i class="fa-solid fa-image"></i></div>
+<h3>Scientific Posters</h3>
+<p>بوسترات علمية حديثة.</p>
+</div>
+
+<div class="swiper-slide card">
+<div class="icon"><i class="fa-solid fa-file-word"></i></div>
+<h3>Word Formatting</h3>
+<p>تنسيق ملفات Word باحتراف.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="pricing">
+
+<div class="title" data-aos="fade-up">
+<span>PRICING</span>
+<h2>الأسعار</h2>
+</div>
+
+<div class="swiper pricingSwiper">
+
+<div class="swiper-wrapper">
+
+<div class="swiper-slide card">
+<h3>CV Design</h3>
+<p>تصميم CV احترافي كامل.</p>
+<div class="price">80 — 150 EGP</div>
+</div>
+
+<div class="swiper-slide card">
+<h3>PowerPoint</h3>
+<p>حسب عدد السلايد.</p>
+<div class="price">100 — 400 EGP</div>
+</div>
+
+<div class="swiper-slide card">
+<h3>Research</h3>
+<p>أبحاث وتقارير أكاديمية.</p>
+<div class="price">150 — 800 EGP</div>
+</div>
+
+<div class="swiper-slide card">
+<h3>Assignments</h3>
+<p>حل الواجبات الدراسية.</p>
+<div class="price">100 — 500 EGP</div>
+</div>
+
+<div class="swiper-slide card">
+<h3>Scientific Posters</h3>
+<p>تصميم بوسترات احترافية.</p>
+<div class="price">150 — 350 EGP</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<div class="title" data-aos="fade-up">
+<span>ABOUT</span>
+<h2>عن AHI Creative</h2>
+</div>
+
+<div class="about" data-aos="fade-up">
+
+<p>
+AHI Creative هي مساحة تجمع بين الإبداع والجودة
+لتقديم خدمات أكاديمية ومهنية بشكل احترافي وحديث.
+نهدف لمساعدة الطلاب والخريجين والباحثين في إخراج أعمالهم بأفضل صورة ممكنة.
+</p>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="title" data-aos="fade-up">
+<span>CONTACT</span>
+<h2>تواصل معنا</h2>
+</div>
+
+<div class="contact-box" data-aos="fade-up">
+
+<a href="https://wa.me/201018653580" target="_blank">
+💬 01018653580
+</a>
+
+<a href="https://wa.me/201225287647" target="_blank">
+💬 01225287647
+</a>
+
+<a href="https://wa.me/201142107659" target="_blank">
+💬 01142107659
+</a>
+
+<a href="https://wa.me/201110504593" target="_blank">
+💬 01110504593
+</a>
+
+<a href="https://www.instagram.com/creativeahi79?utm_source=qr&igsh=czZkanVmNTJid3N6" target="_blank">
+📷 Instagram
+</a>
+
+<a href="https://www.facebook.com/share/1Cdus5nKLk/" target="_blank">
+📘 Facebook
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2025 AHI Creative — Quality Work, Your Success
+
+</footer>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<!-- Swiper -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+
+AOS.init({
+duration:1000,
+once:true
+});
+
+new Swiper(".servicesSwiper",{
+slidesPerView:1.2,
+spaceBetween:20,
+loop:true,
+autoplay:{
+delay:2500,
+disableOnInteraction:false,
+},
+breakpoints:{
+768:{
+slidesPerView:2.5
+},
+1024:{
+slidesPerView:3.5
+}
+}
+});
+
+new Swiper(".pricingSwiper",{
+slidesPerView:1.2,
+spaceBetween:20,
+loop:true,
+autoplay:{
+delay:3000,
+disableOnInteraction:false,
+},
+breakpoints:{
+768:{
+slidesPerView:2.5
+},
+1024:{
+slidesPerView:3.5
+}
+}
+});
+
+</script>
+
+</body>
+</html>
